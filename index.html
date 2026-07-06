@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The LE HVAC — San Jose Heating &amp; Air Conditioning</title>
+<meta name="description" content="The LE HVAC — a San Jose HVAC guy who answers his own phone. Heating, AC, installation, repair, and maintenance serving San Jose, Milpitas, Sunnyvale, Palo Alto, Mountain View, and Santa Clara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4EEE3;
+    --headers: #1B222C;
+    --accent: #D9622B;
+    --rust: #A64B2A;
+    --steel: #8A8F98;
+    --gold: #C9962C;
+    --max: 1100px;
+    --text-max: 680px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--headers);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.4em;
+    color: var(--headers);
+  }
+
+  p { margin: 0 0 1em; }
+
+  a { color: inherit; }
+
+  .phone-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .phone-link:hover, .phone-link:active { color: var(--rust); }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .text-col { max-width: var(--text-max); }
+
+  /* ---------- Sticky top header ---------- */
+  header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 3px solid var(--headers);
+  }
+  header.site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--headers);
+    text-decoration: none;
+  }
+  .header-phone {
+    display: none;
+    font-size: 1.15rem;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 1.25rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 16px 28px;
+    text-decoration: none;
+    min-height: 48px;
+    transition: background-color 0.15s ease;
+  }
+  .btn:hover, .btn:active { background: var(--rust); }
+  .btn-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, rgba(27,34,44,0.65), rgba(27,34,44,0.78)), url('./images/hero.jpg') center/cover no-repeat;
+    color: #F4EEE3;
+    padding: 72px 0 88px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    line-height: 1.05;
+    max-width: 12ch;
+  }
+  .hero .subhead {
+    max-width: var(--text-max);
+    font-size: 1.05rem;
+    color: #E8E2D6;
+  }
+  .hero .hero-cta {
+    margin-top: 1.5rem;
+  }
+
+  /* ---------- Section spacing ---------- */
+  section { padding: 56px 0; }
+  section.alt { background: #EDE5D4; }
+
+  .section-heading {
+    font-size: 2rem;
+    margin-bottom: 0.6em;
+  }
+  .section-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 0.5em;
+  }
+
+  /* ---------- Services grid ---------- */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 1.5rem;
+  }
+  .service-card {
+    background: var(--bg);
+    border: 2px solid var(--headers);
+    border-radius: 8px;
+    padding: 22px 20px;
+  }
+  .service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25em;
+  }
+  .service-card p {
+    color: var(--headers);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .service-card .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--steel);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5em;
+  }
+
+  /* ---------- Tools divider ---------- */
+  .divider-photo {
+    background: linear-gradient(180deg, rgba(27,34,44,0.55), rgba(27,34,44,0.55)), url('./images/tools.jpg') center/cover no-repeat;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .divider-photo p {
+    margin: 0;
+    color: #F4EEE3;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  /* ---------- Service area ---------- */
+  .area-band {
+    background: var(--headers);
+    color: var(--bg);
+  }
+  .area-band h2 { color: var(--bg); }
+  .area-list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .area-list li {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    border: 1px solid var(--steel);
+    border-radius: 999px;
+    padding: 8px 16px;
+    color: var(--bg);
+  }
+
+  /* ---------- Yelp ---------- */
+  .yelp-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 420px;
+    margin-top: 1.5rem;
+  }
+  .yelp-stars {
+    color: var(--gold);
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+  }
+  .yelp-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--headers);
+  }
+  .yelp-link {
+    font-weight: 600;
+    color: var(--headers);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .yelp-link:hover { color: var(--rust); }
+
+  /* ---------- About placeholder ---------- */
+  .about-placeholder {
+    border: 2px dashed var(--steel);
+    border-radius: 8px;
+    padding: 24px;
+    color: var(--steel);
+    font-style: italic;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-section {
+    background: linear-gradient(180deg, rgba(27,34,44,0.72), rgba(27,34,44,0.82)), url('./images/equipment.jpg') center/cover no-repeat;
+    color: #F4EEE3;
+  }
+  .contact-section h2 { color: #fff; }
+  .contact-phone {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 2.4rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-block;
+    margin: 0.3em 0;
+  }
+  .contact-subline {
+    color: #E8E2D6;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid #F4EEE3;
+    color: #F4EEE3;
+  }
+  .btn-outline:hover { background: rgba(244,238,227,0.1); color: #fff; }
+
+  .contact-form {
+    background: rgba(244,238,227,0.06);
+    border: 1px solid rgba(244,238,227,0.25);
+    border-radius: 10px;
+    padding: 24px;
+    max-width: var(--text-max);
+  }
+  .contact-form p.note {
+    font-size: 0.85rem;
+    color: var(--steel);
+    margin-bottom: 1rem;
+  }
+  .contact-form label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: #E8E2D6;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    background: #F4EEE3;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    color: var(--headers);
+  }
+  .contact-form button {
+    cursor: pointer;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--headers);
+    color: var(--bg);
+    padding: 40px 0 100px;
+  }
+  footer .wordmark { color: var(--bg); }
+  footer .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 1.5rem;
+  }
+  footer h3 {
+    color: var(--bg);
+    font-size: 1.1rem;
+    margin-bottom: 0.5em;
+  }
+  footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  footer ul li { margin-bottom: 6px; font-size: 0.9rem; color: #C9C4B8; }
+  footer .footer-links a {
+    text-decoration: none;
+    color: #C9C4B8;
+  }
+  footer .footer-links a:hover { color: var(--accent); }
+  footer .license {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--steel);
+    margin-top: 10px;
+  }
+  footer .footer-phone {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.3rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  footer .copyright {
+    margin-top: 30px;
+    font-size: 0.75rem;
+    color: var(--steel);
+  }
+
+  /* ---------- Sticky bottom call bar (mobile) ---------- */
+  .sticky-call-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    background: var(--headers);
+    border-top: 3px solid var(--accent);
+    padding: 10px 16px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .sticky-call-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 1.15rem;
+    border-radius: 8px;
+    padding: 14px;
+    min-height: 48px;
+  }
+  .sticky-call-bar a:active { background: var(--rust); }
+
+  body { padding-bottom: 78px; }
+
+  /* ---------- Desktop breakpoints ---------- */
+  @media (min-width: 640px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 3.2rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(5, 1fr); }
+    .hero { padding: 110px 0 130px; }
+    .hero h1 { font-size: 4rem; }
+    .section-heading { font-size: 2.5rem; }
+  }
+
+  @media (min-width: 800px) {
+    .header-phone { display: block; }
+    .sticky-call-bar { display: none; }
+    body { padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#top" class="wordmark">The LE HVAC</a>
+      <a href="tel:+14084295361" class="phone-link header-phone">(408) 429-5361</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>AC down? We can get to it.</h1>
+        <p class="subhead">Serving San Jose, Milpitas, Sunnyvale, Palo Alto, Mountain View, and Santa Clara. Call the number below &mdash; a real person picks up.</p>
+        <div class="hero-cta">
+          <a href="tel:+14084295361" class="btn btn-mono">Call (408) 429-5361</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we do -->
+    <section id="services">
+      <div class="wrap">
+        <p class="section-kicker">What we do</p>
+        <h2 class="section-heading">Heating &amp; Air Conditioning</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <span class="tag">01</span>
+            <h3>Heating</h3>
+            <p>Furnace and heat pump work, diagnosed and fixed.</p>
+          </div>
+          <div class="service-card">
+            <span class="tag">02</span>
+            <h3>Air Conditioning</h3>
+            <p>Central AC repair and service for South Bay homes.</p>
+          </div>
+          <div class="service-card">
+            <span class="tag">03</span>
+            <h3>Installation</h3>
+            <p>New system installs, sized right for your house.</p>
+          </div>
+          <div class="service-card">
+            <span class="tag">04</span>
+            <h3>Repair</h3>
+            <p>Straight diagnosis, straight fix, no upsell.</p>
+          </div>
+          <div class="service-card">
+            <span class="tag">05</span>
+            <h3>Maintenance</h3>
+            <p>Seasonal tune-ups to keep the system running.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools divider -->
+    <div class="divider-photo">
+      <p>Real tools. Real truck. Real phone call.</p>
+    </div>
+
+    <!-- Service area -->
+    <section class="area-band">
+      <div class="wrap">
+        <p class="section-kicker">Where we work</p>
+        <h2 class="section-heading">Service Area</h2>
+        <ul class="area-list">
+          <li>San Jose</li>
+          <li>Milpitas</li>
+          <li>Sunnyvale</li>
+          <li>Palo Alto</li>
+          <li>Mountain View</li>
+          <li>Santa Clara</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Yelp -->
+    <section id="reviews">
+      <div class="wrap">
+        <p class="section-kicker">Real proof</p>
+        <h2 class="section-heading">Verified on Yelp</h2>
+        <div class="yelp-badge">
+          <div class="yelp-stars" aria-label="5.0 out of 5 stars">★★★★★</div>
+          <div class="yelp-meta">5.0 stars &middot; 3 reviews</div>
+          <a class="yelp-link" href="https://www.yelp.com/biz/the-le-hvac-san-jose" target="_blank" rel="noopener noreferrer">Read the reviews on Yelp &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="alt" id="about">
+      <div class="wrap text-col">
+        <p class="section-kicker">Who you're calling</p>
+        <h2 class="section-heading">About The LE HVAC</h2>
+        <div class="about-placeholder">
+          [owner to provide 2&ndash;3 sentences: license number, how long operating, whether it's one person or a small crew]
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="wrap text-col">
+        <p class="section-kicker">Get in touch</p>
+        <h2 class="section-heading">Call or Text</h2>
+        <a href="tel:+14084295361" class="contact-phone">(408) 429-5361</a>
+        <p class="contact-subline">Call or text &mdash; whichever's easier. A form is below if it's not urgent.</p>
+        <div class="contact-actions">
+          <a href="tel:+14084295361" class="btn">Call Now</a>
+          <a href="sms:+14084295361" class="btn btn-outline">Text Us</a>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <p class="note">Not urgent? Send the details and we'll get back to you.</p>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required>
+          <label for="message">What's going on?</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+          <button type="submit" class="btn">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="#top" class="wordmark">The LE HVAC</a>
+      <div class="footer-grid">
+        <div>
+          <h3>Service Area</h3>
+          <ul>
+            <li>San Jose &middot; Milpitas &middot; Sunnyvale</li>
+            <li>Palo Alto &middot; Mountain View &middot; Santa Clara</li>
+          </ul>
+          <p class="license">C-20 License #: [owner to provide]</p>
+        </div>
+        <div class="footer-links">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="https://www.yelp.com/biz/the-le-hvac-san-jose" target="_blank" rel="noopener noreferrer">Yelp</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Call</h3>
+          <a href="tel:+14084295361" class="footer-phone">(408) 429-5361</a>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 The LE HVAC. San Jose, CA.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky bottom call bar (mobile only) -->
+  <div class="sticky-call-bar">
+    <a href="tel:+14084295361">
+      <span>&#128222;</span> Call Now &middot; (408) 429-5361
+    </a>
+  </div>
+
+</body>
+</html>
